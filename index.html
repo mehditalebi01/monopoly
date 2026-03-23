@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Monopoly Board Game - A premium web-based Monopoly experience for 2-4 players">
+    <title>Monopoly Board Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ========== MENU SCREEN ========== -->
+    <div id="menu-screen" class="screen active">
+        <div class="menu-bg-animation"></div>
+        <div class="menu-container">
+            <div class="logo-wrapper">
+                <img src="assets/logo.png" alt="Monopoly" class="menu-logo" id="menu-logo">
+                <div class="logo-glow"></div>
+            </div>
+            <nav class="menu-buttons">
+                <button class="menu-btn" id="btn-new-game" data-sound="click">
+                    <span class="btn-icon">🎲</span>
+                    <span class="btn-text">New Game</span>
+                    <span class="btn-shine"></span>
+                </button>
+                <button class="menu-btn" id="btn-load-game" data-sound="click">
+                    <span class="btn-icon">📂</span>
+                    <span class="btn-text">Load Game</span>
+                    <span class="btn-shine"></span>
+                </button>
+                <button class="menu-btn disabled" id="btn-save-game" data-sound="click">
+                    <span class="btn-icon">💾</span>
+                    <span class="btn-text">Save Game</span>
+                    <span class="btn-shine"></span>
+                </button>
+                <button class="menu-btn" id="btn-settings" data-sound="click">
+                    <span class="btn-icon">⚙️</span>
+                    <span class="btn-text">Settings</span>
+                    <span class="btn-shine"></span>
+                </button>
+                <button class="menu-btn exit-btn" id="btn-exit" data-sound="click">
+                    <span class="btn-icon">🚪</span>
+                    <span class="btn-text">Exit</span>
+                    <span class="btn-shine"></span>
+                </button>
+            </nav>
+            <p class="version-text">v1.0 — Premium Edition</p>
+        </div>
+    </div>
+
+    <!-- ========== NEW GAME SCREEN ========== -->
+    <div id="new-game-screen" class="screen">
+        <div class="screen-overlay"></div>
+        <div class="setup-container">
+            <h1 class="setup-title">New Game Setup</h1>
+            <div class="setup-card">
+                <div class="setup-field">
+                    <label>Number of Players</label>
+                    <div class="player-count-selector">
+                        <button class="count-btn" data-count="2">2</button>
+                        <button class="count-btn active" data-count="3">3</button>
+                        <button class="count-btn" data-count="4">4</button>
+                    </div>
+                </div>
+                <div class="setup-field">
+                    <label>Starting Money</label>
+                    <div class="money-selector">
+                        <button class="money-btn" data-money="500">$500</button>
+                        <button class="money-btn active" data-money="1500">$1500</button>
+                        <button class="money-btn" data-money="2500">$2500</button>
+                        <button class="money-btn" data-money="5000">$5000</button>
+                    </div>
+                </div>
+                <div class="setup-field" id="player-names-section">
+                    <label>Player Names</label>
+                    <div class="player-names" id="player-names-container">
+                        <!-- Generated dynamically -->
+                    </div>
+                </div>
+                <button class="start-btn" id="btn-start-game">
+                    <span>🎯 Start Game</span>
+                    <div class="start-btn-glow"></div>
+                </button>
+            </div>
+            <button class="back-btn" id="btn-back-setup">← Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- ========== SETTINGS SCREEN ========== -->
+    <div id="settings-screen" class="screen">
+        <div class="screen-overlay"></div>
+        <div class="settings-container">
+            <h1 class="setup-title">Settings</h1>
+            <div class="setup-card">
+                <div class="setting-row">
+                    <span>🔊 Sound Effects</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="setting-sound" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-row">
+                    <span>✨ Animations</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="setting-animations" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-row">
+                    <span>⚡ Game Speed</span>
+                    <div class="speed-selector">
+                        <button class="speed-btn" data-speed="slow">Slow</button>
+                        <button class="speed-btn active" data-speed="normal">Normal</button>
+                        <button class="speed-btn" data-speed="fast">Fast</button>
+                    </div>
+                </div>
+            </div>
+            <button class="back-btn" id="btn-back-settings">← Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- ========== LOAD GAME SCREEN ========== -->
+    <div id="load-screen" class="screen">
+        <div class="screen-overlay"></div>
+        <div class="settings-container">
+            <h1 class="setup-title">Load Game</h1>
+            <div class="setup-card">
+                <div id="saved-games-list" class="saved-games-list">
+                    <p class="no-saves">No saved games found</p>
+                </div>
+            </div>
+            <button class="back-btn" id="btn-back-load">← Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- ========== GAME SCREEN ========== -->
+    <div id="game-screen" class="screen">
+        <div class="game-layout">
+            <!-- LEFT: Board -->
+            <div class="board-section">
+                <div class="board-container" id="board-container">
+                    <!-- Board spaces rendered by JS -->
+                </div>
+                <div class="board-center" id="board-center">
+                    <div class="center-content">
+                        <img src="assets/logo.png" alt="Monopoly" class="center-logo">
+                        <div class="dice-container" id="dice-container">
+                            <div class="die" id="die-1">⚀</div>
+                            <div class="die" id="die-2">⚀</div>
+                        </div>
+                        <button class="roll-btn" id="btn-roll-dice">🎲 Roll Dice</button>
+                        <button class="end-turn-btn hidden" id="btn-end-turn">End Turn ➜</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Status Panel -->
+            <div class="status-section">
+                <div class="game-info-bar">
+                    <span class="turn-indicator" id="turn-indicator">Turn 1</span>
+                    <button class="menu-icon-btn" id="btn-game-menu" title="Menu">☰</button>
+                </div>
+                <div class="players-panel" id="players-panel">
+                    <!-- Player cards rendered by JS -->
+                </div>
+                <div class="game-log" id="game-log">
+                    <h3>📋 Game Log</h3>
+                    <div class="log-entries" id="log-entries">
+                        <!-- Log entries added by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MODAL ========== -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal-card" id="modal-card">
+            <h2 class="modal-title" id="modal-title">Title</h2>
+            <p class="modal-message" id="modal-message">Message</p>
+            <div class="modal-details" id="modal-details"></div>
+            <div class="modal-actions" id="modal-actions">
+                <!-- Buttons added by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== GAME MENU OVERLAY ========== -->
+    <div class="game-menu-overlay hidden" id="game-menu-overlay">
+        <div class="game-menu-card">
+            <h2>Game Menu</h2>
+            <button class="menu-btn" id="gm-save">💾 Save Game</button>
+            <button class="menu-btn" id="gm-settings">⚙️ Settings</button>
+            <button class="menu-btn exit-btn" id="gm-quit">🚪 Quit to Menu</button>
+            <button class="back-btn" id="gm-close">← Resume Game</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/property.js"></script>
+    <script src="js/cards.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
